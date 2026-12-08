@@ -1,0 +1,27 @@
+name: "Test"
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - id: load
+        uses: ./
+        with:
+          env: |
+            # comment
+            FOO=bar=baz
+            EMPTY=
+            BAR=qux
+      - name: "Verify outputs and env"
+        run: |
+          [ "${{ steps.load.outputs.keys }}" = "FOO BAR" ]
+          [ "$FOO" = "bar=baz" ]
+          [ "$BAR" = "qux" ]
+          [ -z "${EMPTY:-}" ]
