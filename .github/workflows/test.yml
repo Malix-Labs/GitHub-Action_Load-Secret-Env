@@ -6,13 +6,18 @@ on:
       - main
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
       - id: load
-        uses: ./
+        uses: ./ # zizmor: ignore[self-repository]
         with:
           env: |
             # comment
@@ -20,8 +25,10 @@ jobs:
             EMPTY=
             BAR=qux
       - name: "Verify outputs and env"
+        env:
+          LOADED_KEYS: ${{ steps.load.outputs.keys }}
         run: |
-          [ "${{ steps.load.outputs.keys }}" = "FOO BAR" ]
+          [ "$LOADED_KEYS" = "FOO BAR" ]
           [ "$FOO" = "bar=baz" ]
           [ "$BAR" = "qux" ]
           [ -z "${EMPTY:-}" ]
