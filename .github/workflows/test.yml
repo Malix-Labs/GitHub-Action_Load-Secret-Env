@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - id: load
-        uses: $/ # zizmor: ignore[self-repository]
+        uses: $/
         with:
           env: |
             # comment
